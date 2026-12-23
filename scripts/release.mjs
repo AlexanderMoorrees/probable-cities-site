@@ -16,7 +16,15 @@ const from = 'AlexanderMoorrees/ProbableCities';
 const publish = process.argv.includes('--publish');
 const [version, summary] = process.argv.slice(2).filter(a => a !== '--publish');
 if (!/^\d+\.\d+\.\d+$/.test(version ?? '')) { console.error('Usage: npm run release -- <version> "<one sentence>" [--publish]'); process.exit(1); }
-const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+const run = (err, a) => {
+  try { return execFileSync('gh', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', err] }); }
+  catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    console.error("Can't find gh, the GitHub command line. Install it (winget install --id GitHub.cli), open a new terminal and run gh auth login.");
+    process.exit(1);
+  }
+};
+const gh = (...a) => run('inherit', a);
 
 const tag = `v${version}`, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-release-'));
 const info = JSON.parse(gh('release', 'view', tag, '-R', from, '--json', 'publishedAt,isPrerelease'));
@@ -40,7 +48,30 @@ if (!publish) { console.log('Nothing changed. Add --publish to go ahead.'); proc
 const notes = path.join(dir, 'notes.md');
 const [owner, name] = siteRepo.split('/');
 fs.writeFileSync(notes, `${entry.summary}\n\nInstall guide and release notes: https://${owner.toLowerCase()}.github.io/${name}/docs/release-notes/\n\nTerms of use: TERMS.txt, below.\n`);
-gh('release', 'create', tag, ...files.map(f => path.join(dir, f.name)), path.join(dir, 'SHA256SUMS.txt'), 'TERMS.txt',
-  '-R', siteRepo, '--title', `Probable Cities ${version}`, '--notes-file', notes, ...(info.isPrerelease ? ['--prerelease'] : []));
+
+// Uploaded to a draft one file at a time, so a slow connection isn't shared between them, and
+// published only once everything is there. Run again after a failure and it carries on.
+const look = () => {
+  try { return JSON.parse(run('pipe', ['release', 'view', tag, '-R', siteRepo, '--json', 'isDraft,assets'])); }
+  catch (e) { if (/not found/i.test(String(e.stderr))) return null; console.error(String(e.stderr ?? e)); process.exit(1); }
+};
+let there = look();
+if (!there) {
+  gh('release', 'create', tag, '--draft', '-R', siteRepo, '--title', `Probable Cities ${version}`, '--notes-file', notes, ...(info.isPrerelease ? ['--prerelease'] : []));
+  there = { isDraft: true, assets: [] };
+}
+for (const file of [...files.map(f => path.join(dir, f.name)), path.join(dir, 'SHA256SUMS.txt'), 'TERMS.txt']) {
+  const name = path.basename(file), size = fs.statSync(file).size;
+  if (there.assets.some(x => x.name === name && x.size === size && x.state === 'uploaded')) { console.log(`  ${name}: already there`); continue; }
+  for (let attempt = 1; ; attempt++) {
+    console.log(`  ${name}: uploading${attempt > 1 ? `, attempt ${attempt} of 5` : ''}…`);
+    try { gh('release', 'upload', tag, file, '-R', siteRepo, '--clobber'); break; }
+    catch {
+      if (attempt === 5) { console.error('Stopped. Nothing is public yet: run the same command again to carry on from here.'); process.exit(1); }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, attempt * 5000);
+    }
+  }
+}
+if (there.isDraft) gh('release', 'edit', tag, '-R', siteRepo, '--draft=false');
 fs.writeFileSync('src/data/releases.json', JSON.stringify([entry, ...list.filter(r => r.version !== version)], null, 2) + '\n');
 console.log('Done. src/data/releases.json is updated: run the import, then commit and push.');
