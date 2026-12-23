@@ -1,6 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
-import { nav, contact, issuesUrl } from './links';
+import { at, nav, contact, issuesUrl } from './links';
 const own = Astro.locals.starlightRoute.entry.data.template === 'splash';
 ---
 {!own && <Default />}
@@ -8,6 +8,7 @@ const own = Astro.locals.starlightRoute.entry.data.template === 'splash';
   <p>© 2026 Alexander Moorrees</p>
   <ul>
     {nav.map(n => <li><a href={n.href}>{n.label}</a></li>)}
+    <li><a href={at('terms/')}>Terms of use</a></li>
     <li><a href={issuesUrl}>Report a problem</a></li>
     {contact.source && <li><a href={contact.source}>Source code</a></li>}
     {contact.instagram && <li><a href={contact.instagram}>Instagram</a></li>}

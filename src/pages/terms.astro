@@ -1,0 +1,46 @@
+---
+import Page from '../components/Page.astro';
+// Keep the wording the same as TERMS.txt, which goes out with each release.
+---
+<Page title="Terms of use" description="What you may and may not do with Probable Cities.">
+  <h1>Terms of use</h1>
+  <p class="intro">Copyright © 2026 Alexander Moorrees. All rights reserved, except as set out here.</p>
+
+  <section>
+    <h2>You may</h2>
+    <p>Download, install and use Probable Cities free of charge, for any purpose, including research, teaching and paid work. You may keep backup copies.</p>
+  </section>
+  <section>
+    <h2>Your work is yours</h2>
+    <p>I claim no rights in the graphs you make, the data you bring or the results you produce. You may publish and share them, including screenshots of the app. You may also change the sample projects and share your versions.</p>
+  </section>
+  <section>
+    <h2>You may not, without my written permission</h2>
+    <ul>
+      <li>give or sell copies of the program to others, or host it for download (please link to the official download page instead)</li>
+      <li>modify the program, or reverse engineer it, except where the law allows this regardless of these terms</li>
+      <li>remove its copyright or third-party notices.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Other people's work</h2>
+    <p>Probable Cities includes third-party software and data under their own licences, listed in <code>THIRD-PARTY-LICENSES.txt</code> and <code>THIRD_PARTY.md</code>. Those licences apply to those parts, and nothing here limits the rights they give you.</p>
+  </section>
+  <section>
+    <h2>No warranty</h2>
+    <p>Probable Cities is provided as it is. Its results depend on assumptions and simplified models. They are not forecasts or professional advice, so check them before you rely on them. To the extent the law allows, I am not liable for any loss arising from its use. Nothing here excludes rights you have under the Australian Consumer Law or other laws that can't be excluded.</p>
+  </section>
+  <section>
+    <h2>Changes</h2>
+    <p>These terms apply to the version they came with. Later versions may have different terms.</p>
+  </section>
+</Page>
+<style>
+  .intro { margin-top: 1rem; }
+  :global(.pc) section { margin-top: 2.5rem; }
+  :global(.pc) h2 { font-size: 1.5rem; }
+  section p { margin-top: 0.6rem; }
+  ul { margin: 0.6rem 0 0; padding-left: 1.2rem; max-width: 38rem; }
+  li { margin-top: 0.35rem; }
+  code { font-family: var(--__sl-font-mono); font-size: 0.92em; overflow-wrap: anywhere; }
+</style>

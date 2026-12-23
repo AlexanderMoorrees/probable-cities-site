@@ -1,0 +1,30 @@
+PROBABLE CITIES: TERMS OF USE
+
+Copyright (c) 2026 Alexander Moorrees. All rights reserved, except as set out here.
+
+YOU MAY download, install and use Probable Cities free of charge, for any purpose,
+including research, teaching and paid work. You may keep backup copies.
+
+YOUR WORK IS YOURS. I claim no rights in the graphs you make, the data you bring or the
+results you produce. You may publish and share them, including screenshots of the app.
+You may also change the sample projects and share your versions.
+
+YOU MAY NOT, without my written permission:
+  - give or sell copies of the program to others, or host it for download (please link to
+    the official download page instead)
+  - modify the program, or reverse engineer it, except where the law allows this
+    regardless of these terms
+  - remove its copyright or third-party notices.
+
+OTHER PEOPLE'S WORK. Probable Cities includes third-party software and data under their
+own licences, listed in THIRD-PARTY-LICENSES.txt and THIRD_PARTY.md. Those licences apply
+to those parts, and nothing here limits the rights they give you.
+
+NO WARRANTY. Probable Cities is provided as it is. Its results depend on assumptions and
+simplified models. They are not forecasts or professional advice, so check them before you
+rely on them. To the extent the law allows, I am not liable for any loss arising from its
+use. Nothing here excludes rights you have under the Australian Consumer Law or other laws
+that can't be excluded.
+
+CHANGES. These terms apply to the version they came with. Later versions may have
+different terms.

@@ -35,11 +35,12 @@ const entry = { version, date: old?.date ?? info.publishedAt.slice(0, 10), summa
 
 console.log(`${publish ? 'Publishing' : 'Would publish'} ${tag} to ${siteRepo}, all checksums matching:`);
 for (const f of files) console.log(`  ${f.name}  ${(f.size / 1e6).toFixed(1)} MB`);
+console.log('  SHA256SUMS.txt, TERMS.txt');
 if (!publish) { console.log('Nothing changed. Add --publish to go ahead.'); process.exit(0); }
 const notes = path.join(dir, 'notes.md');
 const [owner, name] = siteRepo.split('/');
-fs.writeFileSync(notes, `${entry.summary}\n\nInstall guide and release notes: https://${owner.toLowerCase()}.github.io/${name}/docs/release-notes/\n`);
-gh('release', 'create', tag, ...files.map(f => path.join(dir, f.name)), path.join(dir, 'SHA256SUMS.txt'),
+fs.writeFileSync(notes, `${entry.summary}\n\nInstall guide and release notes: https://${owner.toLowerCase()}.github.io/${name}/docs/release-notes/\n\nTerms of use: TERMS.txt, below.\n`);
+gh('release', 'create', tag, ...files.map(f => path.join(dir, f.name)), path.join(dir, 'SHA256SUMS.txt'), 'TERMS.txt',
   '-R', siteRepo, '--title', `Probable Cities ${version}`, '--notes-file', notes, ...(info.isPrerelease ? ['--prerelease'] : []));
 fs.writeFileSync('src/data/releases.json', JSON.stringify([entry, ...list.filter(r => r.version !== version)], null, 2) + '\n');
 console.log('Done. src/data/releases.json is updated: run the import, then commit and push.');

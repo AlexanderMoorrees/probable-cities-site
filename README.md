@@ -33,6 +33,7 @@ Pushing to `main` publishes the site.
 | Source, Instagram and email links | `site.config.mjs`. Links left as `null` don't appear. |
 | Landing page, overview, downloads, FAQ | `src/pages/` |
 | Install guide, first run, tutorials, uncertainty, region presets | `src/content/docs/docs/` |
+| Terms of use | `TERMS.txt` (attached to each release) and `src/pages/terms.astro`, with the same wording |
 | Colours and type | `src/styles/site.css` |
 
 ## Generated docs

@@ -11,7 +11,8 @@ import { at, contact, issuesUrl } from '../components/links';
     <details><summary>Do I need my own data?</summary><p>No. The sample projects run on a generated city that comes with the app. When you're ready to model a real place, you can import your own files.</p></details>
     <details><summary>What does it run on?</summary><p>Windows, and Linux with glibc 2.43 or newer, on 64-bit Intel or AMD machines. There's no macOS version.</p></details>
     <details><summary>Why does Windows warn me about it?</summary><p>The packages aren't signed yet, so Windows doesn't recognise the publisher. Check the download against its checksum, then choose <strong>More info</strong> and <strong>Run anyway</strong>. <a href={at('docs/start/install/#check-a-download')}>How to check a download</a></p></details>
-    <details><summary>What does it cost?</summary><p>It's free to download.</p></details>
+    <details><summary>What does it cost?</summary><p>Nothing. It's free to use for research, teaching and paid work. <a href={at('terms/')}>Terms of use</a></p></details>
+    <details><summary>Can I share it, or publish what I make with it?</summary><p>Your graphs, results and screenshots are yours to publish. Please don't pass on copies of the app itself: send people to the <a href={at('download/')}>download page</a>.</p></details>
   </section>
 
   <section>
@@ -32,7 +33,7 @@ import { at, contact, issuesUrl } from '../components/links';
   </section>
 </Page>
 <style>
-  .pc section { margin-top: 3rem; max-width: 46rem; }
+  :global(.pc) section { margin-top: 3rem; max-width: 46rem; }
   h2 { margin-bottom: 0.75rem; }
   details { border-top: 1px solid var(--sl-color-hairline); }
   section details:last-child { border-bottom: 1px solid var(--sl-color-hairline); }
