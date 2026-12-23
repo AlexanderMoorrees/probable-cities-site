@@ -1,0 +1,63 @@
+---
+// The four configurations of the project's modularity example, drawn as the app draws nodes.
+const steps = [
+  { add: 'Development', text: 'You draw the zones by hand. The model works out what gets built under them.' },
+  { add: 'Governance', text: 'A council now changes the zoning itself, answering what gets built. Its politics are a setting you choose.' },
+  { add: 'Elections', text: 'Voters now decide those politics. The electorate is a fixed profile.' },
+  { add: 'Demographics', text: 'The population now ages, moves in and moves out, and the electorate changes with it.' },
+];
+const nodes = [
+  { x: 20, y: 150, w: 168, title: 'Zoning rules', kind: 'policy', row: 'Zones drawn by hand', from: 1 },
+  { x: 690, y: 150, w: 168, title: 'Development', kind: 'model', row: 'New homes, prices', from: 1 },
+  { x: 355, y: 150, w: 168, title: 'Governance', kind: 'model', row: 'Zoning over time', from: 2 },
+  { x: 355, y: 20, w: 168, title: 'Elections', kind: 'model', row: 'The council\'s politics', from: 3 },
+  { x: 690, y: 20, w: 168, title: 'Demographics', kind: 'model', row: 'Who can vote', from: 4 },
+];
+---
+<div class="chain" data-step="1">
+  <div class="steps" role="group" aria-label="Models in the graph">
+    {steps.map((s, i) => <button type="button" data-n={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>{i ? `Add ${s.add.toLowerCase()}` : s.add}</button>)}
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 880 260" role="img" aria-label="A graph of up to five connected nodes: zoning rules, governance, elections, demographics and development.">
+      <g class="wire only1"><path d="M188 190 C400 190 480 190 690 190" /></g>
+      <g class="wire s2"><path d="M188 190 C260 190 290 190 355 190" /><path d="M523 190 C590 190 620 190 690 190" /><path class="late" d="M774 222 C774 262 439 262 439 222" /></g>
+      <g class="wire s3"><path d="M439 92 L439 150" /></g>
+      <g class="wire s4"><path d="M690 58 C620 58 590 58 523 58" /><path class="late" d="M774 150 L774 92" /></g>
+      {nodes.map(n => (
+        <g class={`node s${n.from}`} transform={`translate(${n.x} ${n.y})`}>
+          <rect width={n.w} height="72" rx="6" class="body" />
+          <path d={`M0 30 V6 A6 6 0 0 1 6 0 H${n.w - 6} A6 6 0 0 1 ${n.w} 6 V30 Z`} style={`fill:var(--pc-${n.kind})`} />
+          <text x="12" y="21" class="t">{n.title}</text><text x="12" y="54">{n.row}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <p aria-live="polite" data-texts={JSON.stringify(steps.map(s => s.text))}>{steps[0].text}</p>
+  <p class="key">Dashed wires carry last step's result back, which is how a loop gets started.</p>
+</div>
+<style>
+  .chain { margin-top: 1.5rem; background: #0d0e10; border: 1px solid var(--sl-color-gray-5); border-radius: 0.6rem; padding: 0.9rem; color: #c5c8ce; }
+  .steps { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  button { font: inherit; font-size: 0.95rem; color: #ebecee; background: #33353a; border: 0; border-radius: 0.45rem; padding: 0.4rem 0.8rem; cursor: pointer; }
+  button:hover { background: #44474e; }
+  button[aria-pressed='true'] { background: #005c80; color: #fff; }
+  .canvas { overflow-x: auto; margin-block: 1rem; }
+  svg { display: block; width: 100%; min-width: 34rem; }
+  .body { fill: #1f2023; }
+  text { fill: #b4b7be; font: 15px var(--__sl-font); }
+  .t { fill: #fff; font-weight: 600; }
+  .wire path { fill: none; stroke: #5aa0f0; stroke-width: 2.5; }
+  .wire .late { stroke-dasharray: 7 6; }
+  .node, .wire { transition: opacity 0.25s; }
+  [data-step='1'] :is(.s2, .s3, .s4), [data-step='2'] :is(.s3, .s4), [data-step='3'] .s4, .chain:not([data-step='1']) .only1 { opacity: 0; }
+  p { margin: 0; min-height: 3.2em; color: #ebecee; }
+  .key { min-height: 0; margin-top: 0.4rem; font-size: 0.93rem; color: #9a9ea8; }
+  @media (prefers-reduced-motion: reduce) { .node, .wire { transition: none; } }
+</style>
+<script>
+  for (const c of document.querySelectorAll<HTMLElement>('.chain')) {
+    const p = c.querySelector<HTMLElement>('p')!, texts: string[] = JSON.parse(p.dataset.texts!), bs = c.querySelectorAll('button');
+    bs.forEach(b => b.addEventListener('click', () => { c.dataset.step = b.dataset.n!; p.textContent = texts[+b.dataset.n! - 1]; bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+  }
+</script>

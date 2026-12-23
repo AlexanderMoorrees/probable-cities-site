@@ -1,0 +1,13 @@
+[
+  {
+    "version": "0.4.0",
+    "date": "2026-12-22",
+    "summary": "Twelve new subject areas, from schools and water to floods and council budgets, and one city that joins them all.",
+    "files": [
+      { "name": "ProbableCities-0.4.0-setup.exe", "size": 21060315, "sha256": "30a9365d9effd5fe853087050baa2c17094a7e1bd101b00515483f7b64b75b9e" },
+      { "name": "ProbableCities-0.4.0-x64.msi", "size": 22634496, "sha256": "c32525b26cb1a008500b2b72df825e24cac960cedcabf536d36d9a29a9971d73" },
+      { "name": "ProbableCities-0.4.0-windows-x64.zip", "size": 29296663, "sha256": "864a80c6eab235adc17001da71c55948299d8bad1fdd5ba5ff2156e59d08c05a" },
+      { "name": "ProbableCities-0.4.0-linux-x64.tar.gz", "size": 32099210, "sha256": "af67ed686f9c29dd5127f380d07ef3278da5a1ca91591f85ea2154853f5112cc", "note": "Needs glibc 2.43 or newer, such as Ubuntu 26.04" }
+    ]
+  }
+]

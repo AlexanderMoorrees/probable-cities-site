@@ -1,0 +1,42 @@
+---
+import Page from '../components/Page.astro';
+import { at, contact, issuesUrl } from '../components/links';
+---
+<Page title="FAQ" description="Common questions about Probable Cities: what it costs, what it runs on, whose data it uses and when the source will open.">
+  <h1>Questions and answers</h1>
+
+  <section>
+    <h2>Getting started</h2>
+    <details><summary>Who is it for?</summary><p>Researchers, planners, designers and students who want to explore how urban systems affect each other. You don't need to write code. It helps to know the subject you're modelling, because you'll be judging its assumptions.</p></details>
+    <details><summary>Do I need my own data?</summary><p>No. The sample projects run on a generated city that comes with the app. When you're ready to model a real place, you can import your own files.</p></details>
+    <details><summary>What does it run on?</summary><p>Windows, and Linux with glibc 2.43 or newer, on 64-bit Intel or AMD machines. There's no macOS version.</p></details>
+    <details><summary>Why does Windows warn me about it?</summary><p>The packages aren't signed yet, so Windows doesn't recognise the publisher. Check the download against its checksum, then choose <strong>More info</strong> and <strong>Run anyway</strong>. <a href={at('docs/start/install/#check-a-download')}>How to check a download</a></p></details>
+    <details><summary>What does it cost?</summary><p>It's free to download.</p></details>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <details><summary>Does it predict the future?</summary><p>No. It works out what follows from the assumptions you give it, many times over, so you can see how widely the outcomes spread and what drives them.</p></details>
+    <details><summary>Why run a simulation a hundred times?</summary><p>One run is one roll of the dice. A hundred show which results are typical, which are rare, and whether a policy helps in most runs or only in lucky ones.</p></details>
+    <details><summary>Can I use it for a city outside Australia?</summary><p>Yes, with care. You can import data from anywhere, and new graphs start on a neutral preset. Some defaults still describe Victoria or Australia, and the app warns you which ones to replace. <a href={at('docs/guide/region-presets/')}>Region presets</a></p></details>
+    <details><summary>Will the same graph give the same results twice?</summary><p>Yes, on the same version. Every run is drawn from the graph's seed. A new version can change results, and the <a href={at('docs/release-notes/')}>release notes</a> say when it does.</p></details>
+  </section>
+
+  <section>
+    <h2>The project</h2>
+    <details><summary>Is it open source?</summary><p>{contact.source ? <>Yes. <a href={contact.source}>The source code</a> is public.</> : <>Not yet. The source is closed until version 1.0, and the plan is to open it then.</>}</p></details>
+    <details><summary>Can I add my own models?</summary><p>Not yet. Models are compiled into the app. You can combine the built-in ones and change their parameters, and adding your own becomes possible when the source opens.</p></details>
+    <details><summary>Who makes it?</summary><p>Alexander Moorrees.</p></details>
+    <details><summary>Does it send my data anywhere?</summary><p>Your graphs, data and results stay on your computer. If the app crashes, it writes a log to its settings folder, and nothing is sent unless you choose to share it.</p></details>
+    <details><summary>How do I report a problem or get in touch?</summary><p><a href={issuesUrl}>Open an issue on GitHub</a>. For a crash, add the details the app offers to copy the next time it starts.{contact.email && <> Or write to <a href={`mailto:${contact.email}`}>{contact.email}</a>.</>}</p></details>
+  </section>
+</Page>
+<style>
+  .pc section { margin-top: 3rem; max-width: 46rem; }
+  h2 { margin-bottom: 0.75rem; }
+  details { border-top: 1px solid var(--sl-color-hairline); }
+  section details:last-child { border-bottom: 1px solid var(--sl-color-hairline); }
+  summary { cursor: pointer; padding-block: 0.9rem; color: var(--sl-color-white); font-weight: 500; font-size: 1.1rem; }
+  details p { padding-bottom: 1.1rem; }
+  strong { color: var(--sl-color-white); font-weight: 600; }
+</style>

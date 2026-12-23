@@ -1,0 +1,6 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+// The site's own pages write their headings themselves.
+const own = Astro.locals.starlightRoute.entry.data.template === 'splash' && !Astro.locals.starlightRoute.entry.data.hero;
+---
+{!own && <Default />}

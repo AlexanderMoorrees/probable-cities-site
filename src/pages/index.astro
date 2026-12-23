@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../components/Page.astro';
+import Runs from '../components/Runs.astro';
+import { at } from '../components/links';
+import city from '../assets/city.png';
+import canvas from '../assets/home-canvas.png';
+import nodes from '../data/nodes.json';
+import releases from '../data/releases.json';
+const latest = releases[0];
+const models = nodes.groups.filter(g => g.category === 'model');
+---
+<Page title="Probable Cities" description="A desktop app for modelling the range of futures a city could have. Connect models of housing, transport, energy, health and more, and run them hundreds of times.">
+  <header class="hero bleed">
+    <div class="words">
+      <h1>Model the futures a city could have</h1>
+      <p>Probable Cities is a desktop app for urban modelling. Connect models of housing, transport, energy, health and more, run them hundreds of times, and see how far the outcomes spread.</p>
+      <div class="actions">
+        <a class="button" href={at('download/')}>Download {latest.version}</a>
+        <a class="button quiet" href={at('docs/start/first-run/')}>Run your first city</a>
+      </div>
+    </div>
+    <Image src={city} alt="A generated city in the app's 3D map. Taller buildings, in green and yellow, line the main roads near the centre." widths={[900, 1600, 2400, 3140]} sizes="(max-width: 50rem) 250vw, 100vw" loading="eager" fetchpriority="high" class="city" />
+  </header>
+
+  <section class="split">
+    <div>
+      <h2>One policy, a hundred runs</h2>
+      <p>These are real results from the sample city in every download. Each blue line is one run, with its own draw of migration, price trends and how far people travel.</p>
+      <p>Switch the policy on and run 37 is still run 37, with the same luck. What changes is the policy's doing.</p>
+    </div>
+    <Runs />
+  </section>
+
+  <section>
+    <div class="lead">
+      <h2>Build it from nodes</h2>
+      <p>Each model is a node, and each wire carries results from one to the next. Here, development answers prices, people follow homes, and prices answer both.</p>
+    </div>
+    <Image src={canvas} alt="The node canvas, with models of land use, development, population, accessibility, prices and affordability wired together inside a simulation frame." widths={[800, 1400, 2597]} sizes="(max-width: 72rem) 100vw, 67rem" class="shot" />
+    <dl class="points">
+      <div><dt>Start small</dt><dd>Any model runs alone. An input with nothing connected uses a fixed value, so you can add the next model when you need it.</dd></div>
+      <div><dt>Choose the detail</dt><dd>Run on parcels, census zones or a grid. Results are converted between them for you.</dd></div>
+      <div><dt>Say what you don't know</dt><dd>Give a parameter a distribution in place of a number, and every run draws its own.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <div class="lead">
+      <h2>What you can model</h2>
+      <p>{nodes.total} node types, and {models.reduce((n, g) => n + g.items.length, 0)} of them are models. They cover:</p>
+    </div>
+    <ul class="subjects">
+      {models.filter(g => g.label !== 'Series and weather').map(g => (
+        <li><h3>{g.label}</h3><p>{g.items.map((n, i) => <>{i > 0 && ', '}<a href={at(`docs/nodes/${n.page}/`)}>{n.title}</a></>)}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="limits">
+    <h2>What it won't tell you</h2>
+    <div>
+      <p>A run is a consistent story about what could follow from your assumptions. It isn't a forecast.</p>
+      <p>Many default values describe Victoria, Australia, and some are illustrative. The app shows where each one comes from, so you can see which to replace for your own city.</p>
+      <p><a href={at('overview/')}>How it works, and where its limits are</a></p>
+    </div>
+  </section>
+
+  <section class="get">
+    <h2>Try it on a city that comes with it</h2>
+    <p>Version {latest.version} is free to download for Windows and Linux. Its sample projects need no data of your own.</p>
+    <div class="actions">
+      <a class="button" href={at('download/')}>Download {latest.version}</a>
+      <a class="button quiet" href={at('docs/')}>Read the docs</a>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .hero { --pc-ground: #1c1e22; background: #1c1e22; color: #c5c8ce; margin-top: -1.5rem; display: grid; overflow: clip; }
+  .words { grid-area: 1 / 1; z-index: 1; width: min(67.5rem, 100% - 2rem); margin-inline: auto; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .words h1 { color: #fff; max-width: 13em; }
+  .words p { margin-top: 1.1rem; font-size: 1.2rem; max-width: 36rem; color: #d6d8dc; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .hero .quiet { background: #33353a; color: #fff; }
+  .hero .quiet:hover { background: #44474e; }
+  .hero .city { grid-area: 1 / 1; align-self: end; width: 100%; max-width: none; margin-top: clamp(15rem, 19vw, 22rem); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
+  @media (max-width: 50rem) {
+    .words { padding-bottom: 0; }
+    .hero .city { grid-area: 2 / 1; width: 250%; margin: -1.5rem 0 0 -88%; }
+  }
+  .split { display: grid; gap: 2rem 3rem; }
+  .split p { margin-top: 1rem; }
+  @media (min-width: 62rem) { .split { grid-template-columns: 19rem 1fr; align-items: center; } }
+  .lead p { margin-top: 0.8rem; }
+  .shot { margin-top: 1.75rem; border-radius: 0.6rem; border: 1px solid var(--sl-color-gray-5); }
+  .points { margin: 2rem 0 0; display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  dt { color: var(--sl-color-white); font-weight: 600; }
+  dd { margin: 0.25rem 0 0; }
+  .subjects { list-style: none; padding: 0; margin: 2rem 0 0; columns: 20rem 2; column-gap: 3.5rem; }
+  .subjects li { break-inside: avoid; margin: 0 0 1.6rem; }
+  .subjects p { margin-top: 0.25rem; }
+  .subjects a { color: inherit; text-decoration-color: var(--sl-color-gray-4); text-underline-offset: 0.2em; }
+  .subjects a:hover { color: var(--sl-color-white); text-decoration-color: currentColor; }
+  .limits { display: grid; gap: 1rem 3rem; }
+  .limits p + p { margin-top: 0.9rem; }
+  @media (min-width: 50rem) { .limits { grid-template-columns: 19rem 1fr; } }
+  .get p { margin-top: 0.8rem; }
+</style>

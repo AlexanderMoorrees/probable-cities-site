@@ -1,0 +1,60 @@
+/* The app's own colours (crates/pc-app/src/style.rs) and typeface. */
+:root, ::backdrop {
+  --sl-font: 'Ubuntu Sans Variable';
+  --sl-font-mono: 'Ubuntu Sans Mono Variable';
+  --pc-ground: #1c1e22;      /* the map's ground */
+  --pc-panel: #1b1b1b;
+  --pc-selected: #005c80;    /* selected buttons and tabs */
+  --pc-yellow: #ffc83c;      /* a selected node, and the icon's curve */
+  --pc-source: #387659; --pc-generator: #628030; --pc-model: #365c96; --pc-adapter: #a07028;
+  --pc-policy: #963c3c; --pc-output: #784c8c; --pc-view: #34828c;
+  --pc-control: #33353a;
+  --sl-color-white: #ffffff; --sl-color-gray-1: #ebecee; --sl-color-gray-2: #c5c8ce; --sl-color-gray-3: #9a9ea8;
+  --sl-color-gray-4: #5b5f69; --sl-color-gray-5: #3a3d44; --sl-color-gray-6: #26282d; --sl-color-black: var(--pc-ground);
+  --sl-color-accent-low: #0c3447; --sl-color-accent: #1f7fae; --sl-color-accent-high: #8cc4f5;
+  --sl-color-bg-nav: var(--pc-panel); --sl-color-bg-sidebar: var(--pc-panel);
+  --sl-content-width: 48rem;
+}
+:root[data-theme='light'], [data-theme='light'] ::backdrop {
+  --pc-control: #e3e5e9; --pc-ground: #ffffff;
+  --sl-color-white: #16181c; --sl-color-gray-1: #26282d; --sl-color-gray-2: #3a3d44; --sl-color-gray-3: #5b5f69;
+  --sl-color-gray-4: #8b8f99; --sl-color-gray-5: #c5c8ce; --sl-color-gray-6: #eceef1; --sl-color-gray-7: #f6f7f8; --sl-color-black: #ffffff;
+  --sl-color-accent-low: #d3e8f5; --sl-color-accent: #005c80; --sl-color-accent-high: #004560;
+  --sl-color-bg-nav: #f6f7f8; --sl-color-bg-sidebar: #f6f7f8;
+}
+body { overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+.site-title img { height: 1.9rem; width: auto; }
+.site-title { color: var(--sl-color-white); font-weight: 600; font-size: 1.1rem; }
+
+/* Reference tables: names stay whole, words wrap, wide ones scroll. */
+.sl-markdown-content table { font-size: var(--sl-text-sm); }
+.sl-markdown-content td:first-child { overflow-wrap: anywhere; min-width: 9rem; }
+.sl-markdown-content td:nth-child(2) { min-width: 6.5rem; overflow-wrap: anywhere; }
+.sl-markdown-content td:nth-child(3) { min-width: 14rem; }
+.sl-markdown-content abbr { color: #d99a1c; font-weight: 700; text-decoration: none; cursor: help; }
+.sl-markdown-content img { border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
+
+/* The site's own pages. */
+.pc { font-size: 1.0625rem; line-height: 1.6; color: var(--sl-color-gray-2); }
+.pc h1, .pc h2, .pc h3 { color: var(--sl-color-white); line-height: 1.15; margin: 0; }
+.pc h1 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4rem); font-weight: 500; letter-spacing: -0.02em; }
+.pc h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 500; letter-spacing: -0.012em; }
+.pc h3 { font-size: 1.15rem; font-weight: 600; }
+.pc p { margin: 0; max-width: 38rem; }
+.pc a:not([class]) { color: var(--sl-color-text-accent); }
+.pc section { margin-top: clamp(4rem, 3rem + 5vw, 7rem); }
+.pc img { display: block; max-width: 100%; height: auto; }
+.sl-markdown-content .pc .city { border: 0; border-radius: 0; max-width: none; }
+/* These pages have their own headings, so the theme's empty title panel goes. */
+.content-panel:has(+ .content-panel .pc) { display: none; }
+.content-panel:has(.pc) { border-top: 0 !important; }
+.pc :focus-visible, .site-footer :focus-visible { outline: 2px solid var(--pc-yellow); outline-offset: 3px; border-radius: 4px; }
+.pc .bleed { width: 100vw; margin-inline: calc(50% - 50vw); }
+.pc .button { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 0.5rem; font-weight: 600; text-decoration: none; background: var(--pc-yellow); color: #1b1b1b; }
+.pc .button:hover { background: #ffd666; }
+.pc .button.quiet { background: var(--pc-control); color: var(--sl-color-white); }
+.pc .button.quiet:hover { background: var(--sl-color-gray-5); }
+.small-nav { margin: -0.75rem 0 1.5rem -0.7rem; }
+.pc > h1 { margin-top: clamp(0rem, 2vw, 1.75rem); }
+@media (min-width: 50rem) { .small-nav { display: none; } }

@@ -1,0 +1,764 @@
+{
+ "version": "0.4.0",
+ "total": 167,
+ "groups": [
+  {
+   "label": "Land use and development",
+   "category": "model",
+   "items": [
+    {
+     "title": "Building envelopes",
+     "page": "buildings-envelopes"
+    },
+    {
+     "title": "Building lifecycle",
+     "page": "buildings-lifecycle"
+    },
+    {
+     "title": "Construction capacity",
+     "page": "construction-capacity"
+    },
+    {
+     "title": "Construction projects",
+     "page": "construction-projects"
+    },
+    {
+     "title": "Development (buildings)",
+     "page": "development-building"
+    },
+    {
+     "title": "Development (parcel feasibility)",
+     "page": "development-parcel-logit"
+    },
+    {
+     "title": "Development (zones)",
+     "page": "development-zonal-supply"
+    },
+    {
+     "title": "Development pipeline",
+     "page": "development-pipeline"
+    },
+    {
+     "title": "Facility planning",
+     "page": "planning-facilities"
+    },
+    {
+     "title": "Greenfield development",
+     "page": "land-greenfield"
+    },
+    {
+     "title": "Land use (area-based CA)",
+     "page": "land-use-area-ca"
+    },
+    {
+     "title": "Land use (constrained CA)",
+     "page": "land-use-constrained-ca"
+    },
+    {
+     "title": "Planning (growth areas)",
+     "page": "planning-growth-areas"
+    },
+    {
+     "title": "Redevelopment (lots and buildings)",
+     "page": "development-redevelop"
+    },
+    {
+     "title": "Residual land values",
+     "page": "land-residual-value"
+    }
+   ]
+  },
+  {
+   "label": "Housing",
+   "category": "model",
+   "items": [
+    {
+     "title": "Affordability (housing stress)",
+     "page": "affordability-housing-stress"
+    },
+    {
+     "title": "Affordability (rent to income)",
+     "page": "affordability-rent-to-income"
+    },
+    {
+     "title": "Homelessness",
+     "page": "housing-homelessness"
+    },
+    {
+     "title": "Housing market (regional)",
+     "page": "market-regional"
+    },
+    {
+     "title": "Housing submarkets",
+     "page": "market-submarkets"
+    },
+    {
+     "title": "Investors' returns (Australian tax)",
+     "page": "investors-au-returns"
+    },
+    {
+     "title": "Prices (hedonic)",
+     "page": "prices-hedonic"
+    },
+    {
+     "title": "Residential sorting (Schelling)",
+     "page": "sorting-schelling"
+    },
+    {
+     "title": "Short stays and vacant dwellings",
+     "page": "tenure-short-stay"
+    },
+    {
+     "title": "Social housing",
+     "page": "housing-social"
+    },
+    {
+     "title": "Tenure (owning and renting)",
+     "page": "tenure-choice"
+    }
+   ]
+  },
+  {
+   "label": "People and politics",
+   "category": "model",
+   "items": [
+    {
+     "title": "Demographics (cohorts)",
+     "page": "demographics-cohort"
+    },
+    {
+     "title": "Firms (agents)",
+     "page": "agents-firms"
+    },
+    {
+     "title": "Governance (zoning responder)",
+     "page": "governance-zoning-responder"
+    },
+    {
+     "title": "Migration (regional)",
+     "page": "migration-regional"
+    },
+    {
+     "title": "Political (elections)",
+     "page": "political-election"
+    },
+    {
+     "title": "Population (agents)",
+     "page": "agents-population"
+    },
+    {
+     "title": "Population (logistic)",
+     "page": "population-logistic"
+    },
+    {
+     "title": "Population (zones, cohorts)",
+     "page": "population-zonal-cohort"
+    }
+   ]
+  },
+  {
+   "label": "Economy and work",
+   "category": "model",
+   "items": [
+    {
+     "title": "Commercial space",
+     "page": "commercial-space"
+    },
+    {
+     "title": "Council budgets",
+     "page": "finance-local-government"
+    },
+    {
+     "title": "Credit",
+     "page": "finance-credit"
+    },
+    {
+     "title": "Employment (location choice)",
+     "page": "employment-location-choice"
+    },
+    {
+     "title": "Labour by zone",
+     "page": "labour-zones"
+    },
+    {
+     "title": "Labour market",
+     "page": "labour-market"
+    },
+    {
+     "title": "Productivity (agglomeration)",
+     "page": "productivity-agglomeration"
+    },
+    {
+     "title": "Regional economy (export base)",
+     "page": "economy-export-base"
+    },
+    {
+     "title": "Regional economy (input–output)",
+     "page": "economy-input-output"
+    },
+    {
+     "title": "Retail catchments",
+     "page": "retail-catchments"
+    },
+    {
+     "title": "Trade between zones (gravity)",
+     "page": "trade-gravity"
+    }
+   ]
+  },
+  {
+   "label": "Transport and access",
+   "category": "model",
+   "items": [
+    {
+     "title": "Access to facilities",
+     "page": "access-facilities"
+    },
+    {
+     "title": "Accessibility (gravity, to other zones)",
+     "page": "accessibility-gravity-to"
+    },
+    {
+     "title": "Accessibility (gravity)",
+     "page": "accessibility-gravity"
+    },
+    {
+     "title": "Accessibility (public transport)",
+     "page": "accessibility-transit"
+    },
+    {
+     "title": "Infrastructure (road investment)",
+     "page": "infrastructure-road-investment"
+    },
+    {
+     "title": "Infrastructure (schedule)",
+     "page": "infrastructure-schedule"
+    },
+    {
+     "title": "Infrastructure assets",
+     "page": "infrastructure-assets"
+    },
+    {
+     "title": "Mode choice",
+     "page": "travel-mode-choice"
+    },
+    {
+     "title": "Traffic (mesoscopic)",
+     "page": "traffic-mesoscopic"
+    },
+    {
+     "title": "Traffic (static assignment)",
+     "page": "traffic-static-assignment"
+    },
+    {
+     "title": "Vehicle fleet",
+     "page": "fleet-vehicles"
+    }
+   ]
+  },
+  {
+   "label": "Health and education",
+   "category": "model",
+   "items": [
+    {
+     "title": "Health impacts",
+     "page": "health-impacts"
+    },
+    {
+     "title": "Health services",
+     "page": "health-services"
+    },
+    {
+     "title": "School enrolment",
+     "page": "education-enrolment"
+    },
+    {
+     "title": "Schools",
+     "page": "education-schools"
+    }
+   ]
+  },
+  {
+   "label": "Energy, water, waste and food",
+   "category": "model",
+   "items": [
+    {
+     "title": "Buildings' energy",
+     "page": "energy-buildings"
+    },
+    {
+     "title": "Deconstruction or demolition",
+     "page": "reuse-deconstruction"
+    },
+    {
+     "title": "Electricity grid",
+     "page": "energy-grid"
+    },
+    {
+     "title": "Food system",
+     "page": "food-system"
+    },
+    {
+     "title": "Municipal waste",
+     "page": "waste-municipal"
+    },
+    {
+     "title": "Reuse chain",
+     "page": "reuse-chain"
+    },
+    {
+     "title": "Rooftop solar",
+     "page": "energy-rooftop-solar"
+    },
+    {
+     "title": "Waste recovery",
+     "page": "waste-recovery"
+    },
+    {
+     "title": "Wastewater and stormwater",
+     "page": "water-wastewater"
+    },
+    {
+     "title": "Water demand",
+     "page": "water-demand"
+    },
+    {
+     "title": "Water supply",
+     "page": "water-supply"
+    }
+   ]
+  },
+  {
+   "label": "Environment and hazards",
+   "category": "model",
+   "items": [
+    {
+     "title": "Air quality (intake fraction)",
+     "page": "air-intake-fraction"
+    },
+    {
+     "title": "Air quality (land-use regression)",
+     "page": "air-land-use-regression"
+    },
+    {
+     "title": "Emissions (driving and buildings)",
+     "page": "emissions-vkt-energy"
+    },
+    {
+     "title": "Emissions inventory (GPC)",
+     "page": "emissions-inventory"
+    },
+    {
+     "title": "Flood (maps)",
+     "page": "hazard-flood-maps"
+    },
+    {
+     "title": "Flood (rainfall)",
+     "page": "hazard-flood-rainfall"
+    },
+    {
+     "title": "Flood damage",
+     "page": "hazard-damage"
+    },
+    {
+     "title": "Habitat connectivity (PC)",
+     "page": "habitat-connectivity"
+    },
+    {
+     "title": "Habitat quality (InVEST)",
+     "page": "habitat-quality"
+    },
+    {
+     "title": "Land cover change",
+     "page": "land-cover-change"
+    },
+    {
+     "title": "Road emissions (air pollutants)",
+     "page": "air-road-emissions"
+    },
+    {
+     "title": "Road noise (CNOSSOS-EU)",
+     "page": "noise-road"
+    },
+    {
+     "title": "Surface (heat and runoff)",
+     "page": "surface-heat-runoff"
+    },
+    {
+     "title": "Surface (heat from observations)",
+     "page": "surface-heat-observed"
+    },
+    {
+     "title": "Tree canopy",
+     "page": "vegetation-canopy"
+    }
+   ]
+  },
+  {
+   "label": "Series and weather",
+   "category": "model",
+   "items": [
+    {
+     "title": "Profiles over the day and year",
+     "page": "input-profiles"
+    },
+    {
+     "title": "Time series",
+     "page": "input-series"
+    },
+    {
+     "title": "Time series, as a list",
+     "page": "input-series-list"
+    },
+    {
+     "title": "Weather",
+     "page": "input-weather"
+    }
+   ]
+  },
+  {
+   "label": "Policies",
+   "category": "policy",
+   "items": [
+    {
+     "title": "Policy control",
+     "page": "policy-control"
+    },
+    {
+     "title": "Tax schedule",
+     "page": "policy-schedule"
+    },
+    {
+     "title": "Zoning rules",
+     "page": "policy-zoning-rules"
+    }
+   ]
+  },
+  {
+   "label": "Sources",
+   "category": "source",
+   "items": [
+    {
+     "title": "Generated lots",
+     "page": "generate-lots"
+    },
+    {
+     "title": "Grid from extent",
+     "page": "grid-from-extent"
+    },
+    {
+     "title": "GTFS timetable",
+     "page": "import-gtfs"
+    },
+    {
+     "title": "Import ABS TableBuilder table",
+     "page": "import-abs-tablebuilder"
+    },
+    {
+     "title": "Import File Geodatabase",
+     "page": "import-filegdb"
+    },
+    {
+     "title": "Import GeoJSON",
+     "page": "import-geojson"
+    },
+    {
+     "title": "Import GeoPackage",
+     "page": "import-geopackage"
+    },
+    {
+     "title": "Import OpenStreetMap",
+     "page": "import-osm"
+    },
+    {
+     "title": "Import raster",
+     "page": "import-raster"
+    },
+    {
+     "title": "Import records",
+     "page": "import-records"
+    },
+    {
+     "title": "Import Shapefile",
+     "page": "import-shapefile"
+    },
+    {
+     "title": "Import table",
+     "page": "import-table"
+    },
+    {
+     "title": "Network from lines",
+     "page": "network-from-lines"
+    },
+    {
+     "title": "Slope",
+     "page": "terrain-slope"
+    },
+    {
+     "title": "Synthetic grid",
+     "page": "grid-synthetic"
+    }
+   ]
+  },
+  {
+   "label": "Generators",
+   "category": "generator",
+   "items": [
+    {
+     "title": "Activity plans",
+     "page": "generate-activity-plans"
+    },
+    {
+     "title": "Add missing buildings",
+     "page": "generate-missing-buildings"
+    },
+    {
+     "title": "Arterial roads",
+     "page": "city-arterials"
+    },
+    {
+     "title": "Buildings",
+     "page": "city-buildings"
+    },
+    {
+     "title": "Buildings generator",
+     "page": "generate-buildings"
+    },
+    {
+     "title": "Census regions",
+     "page": "city-census-regions"
+    },
+    {
+     "title": "Census zones",
+     "page": "city-census"
+    },
+    {
+     "title": "Centres and corridors",
+     "page": "city-structure"
+    },
+    {
+     "title": "Districts",
+     "page": "city-districts"
+    },
+    {
+     "title": "Facilities",
+     "page": "city-facilities"
+    },
+    {
+     "title": "Fill gaps",
+     "page": "generate-infill"
+    },
+    {
+     "title": "Fill suppressed parts",
+     "page": "generate-fill-totals"
+    },
+    {
+     "title": "Freight tours",
+     "page": "generate-freight-tours"
+    },
+    {
+     "title": "Hold out values",
+     "page": "generate-holdout"
+    },
+    {
+     "title": "Jobs",
+     "page": "city-jobs"
+    },
+    {
+     "title": "Land cover",
+     "page": "city-land-cover"
+    },
+    {
+     "title": "Learn profiles",
+     "page": "profile-learn"
+    },
+    {
+     "title": "Local streets",
+     "page": "city-streets"
+    },
+    {
+     "title": "Lots",
+     "page": "city-lots"
+    },
+    {
+     "title": "Material stocks",
+     "page": "generate-materials"
+    },
+    {
+     "title": "Mesh blocks",
+     "page": "city-mesh-blocks"
+    },
+    {
+     "title": "New development",
+     "page": "generate-new-development"
+    },
+    {
+     "title": "Parcels",
+     "page": "city-parcels"
+    },
+    {
+     "title": "Planning overlays by rules",
+     "page": "city-overlays"
+    },
+    {
+     "title": "Planning zones by rules",
+     "page": "city-planning"
+    },
+    {
+     "title": "Profile data",
+     "page": "generate-profile"
+    },
+    {
+     "title": "Rail lines",
+     "page": "city-transit"
+    },
+    {
+     "title": "Realism scorecard",
+     "page": "generate-score"
+    },
+    {
+     "title": "Score against profiles",
+     "page": "profile-score"
+    },
+    {
+     "title": "Streets generator",
+     "page": "generate-streets"
+    },
+    {
+     "title": "Subdivision",
+     "page": "generate-subdivision"
+    },
+    {
+     "title": "Suburb sale prices",
+     "page": "city-prices"
+    },
+    {
+     "title": "Suburbs",
+     "page": "city-localities"
+    },
+    {
+     "title": "Surface temperatures",
+     "page": "city-surface-temperature"
+    },
+    {
+     "title": "Survey households",
+     "page": "city-survey"
+    },
+    {
+     "title": "Survey people",
+     "page": "city-survey-people"
+    },
+    {
+     "title": "Survey trips",
+     "page": "city-survey-trips"
+    },
+    {
+     "title": "Synthesise firms",
+     "page": "generate-firms"
+    },
+    {
+     "title": "Synthesise population",
+     "page": "generate-population"
+    },
+    {
+     "title": "Synthetic terrain",
+     "page": "city-terrain"
+    }
+   ]
+  },
+  {
+   "label": "Adapters",
+   "category": "adapter",
+   "items": [
+    {
+     "title": "Aggregate into polygons",
+     "page": "adapter-aggregate"
+    },
+    {
+     "title": "Apportion by weight",
+     "page": "adapter-apportion"
+    },
+    {
+     "title": "Combine",
+     "page": "transform-combine"
+    },
+    {
+     "title": "Concord classes",
+     "page": "transform-concord"
+    },
+    {
+     "title": "Convert between layers",
+     "page": "adapter-resample"
+    },
+    {
+     "title": "Convert numbers",
+     "page": "transform-convert"
+    },
+    {
+     "title": "Inside polygons",
+     "page": "adapter-within"
+    },
+    {
+     "title": "Interpolate between dates",
+     "page": "transform-interpolate"
+    },
+    {
+     "title": "Look up polygon values",
+     "page": "adapter-lookup"
+    },
+    {
+     "title": "Rasterise polygons",
+     "page": "adapter-rasterize"
+    },
+    {
+     "title": "Reband ages",
+     "page": "transform-reband"
+    },
+    {
+     "title": "Recode categories",
+     "page": "transform-recode"
+    },
+    {
+     "title": "Stack",
+     "page": "transform-stack"
+    },
+    {
+     "title": "Value by date",
+     "page": "transform-by-year"
+    },
+    {
+     "title": "Weighted mean",
+     "page": "transform-weighted-mean"
+    }
+   ]
+  },
+  {
+   "label": "Outputs",
+   "category": "output",
+   "items": [
+    {
+     "title": "Indicator",
+     "page": "output-indicator"
+    },
+    {
+     "title": "Record map",
+     "page": "output-map"
+    }
+   ]
+  },
+  {
+   "label": "Views",
+   "category": "view",
+   "items": [
+    {
+     "title": "Compare",
+     "page": "view-compare"
+    },
+    {
+     "title": "Map layer",
+     "page": "view-map-layer"
+    }
+   ]
+  }
+ ]
+}

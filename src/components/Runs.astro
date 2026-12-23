@@ -1,0 +1,114 @@
+---
+// The synthetic city sample's own results: every replication of both its simulations.
+import runs from '../data/runs.json';
+---
+<figure class="runs" data-runs={JSON.stringify(runs)}>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Policy">
+      <button type="button" data-sim="Baseline" aria-pressed="true">Zoning as it is</button>
+      <button type="button" data-sim="Upzoned" aria-pressed="false">With upzoning</button>
+    </div>
+    <label>Show
+      <select>
+        <option value="price_index">House price index</option>
+        <option value="rental_stress">Renters in rental stress</option>
+        <option value="urban_ha">Urban land</option>
+      </select>
+    </label>
+  </div>
+  <canvas role="img" aria-label="Line chart of 100 simulation runs over 25 years. The text below gives the figures."></canvas>
+  <figcaption aria-live="polite"></figcaption>
+</figure>
+
+<style>
+  .runs { margin: 0; background: #1b1b1b; border: 1px solid var(--sl-color-gray-5); border-radius: 0.6rem; padding: 0.9rem; color: #c5c8ce; }
+  .bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+  .tabs { display: flex; gap: 0.3rem; }
+  button, select { font: inherit; font-size: 0.95rem; color: #ebecee; background: #33353a; border: 0; border-radius: 0.45rem; padding: 0.4rem 0.8rem; cursor: pointer; }
+  button:hover, select:hover { background: #44474e; }
+  button[aria-pressed='true'] { background: #005c80; color: #fff; }
+  label { font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+  canvas { display: block; width: 100%; height: clamp(17rem, 40vw, 25rem); touch-action: pan-y; cursor: crosshair; }
+  figcaption { margin-top: 0.75rem; min-height: 3.2em; font-size: 0.98rem; }
+</style>
+
+<script>
+  type Runs = Record<string, Record<string, number[][]>>;
+  const fmt: Record<string, (v: number) => string> = {
+    price_index: v => v.toFixed(1) + '×',
+    rental_stress: v => Math.round(v * 100) + '%',
+    urban_ha: v => Math.round(v).toLocaleString('en-AU') + ' ha',
+  };
+  const says: Record<string, string> = {
+    price_index: 'house prices reach', rental_stress: 'the share of renters in rental stress reaches', urban_ha: 'urban land covers',
+  };
+  for (const fig of document.querySelectorAll<HTMLElement>('.runs')) {
+    const data: Runs = JSON.parse(fig.dataset.runs!);
+    const canvas = fig.querySelector('canvas')!, cap = fig.querySelector('figcaption')!, select = fig.querySelector('select')!;
+    const buttons = [...fig.querySelectorAll('button')];
+    const g = canvas.getContext('2d')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let sim = 'Baseline', key = 'price_index', at = 25, shown = 0, frame = 0;
+    const quantile = (v: number[], p: number) => { v.sort((a, b) => a - b); const i = p * (v.length - 1), j = Math.floor(i); return v[j] + ((v[j + 1] ?? v[j]) - v[j]) * (i - j); };
+    const q = (t: number, p: number) => quantile(data[sim][key].map(r => r[t]), p);
+
+    // The lines move from the last setting to the new one: run k is the same run in both.
+    let morph = 1, prev = data[sim][key];
+    const value = (k: number, t: number) => prev[k][t] + (data[sim][key][k][t] - prev[k][t]) * morph;
+
+    function draw() {
+      const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      g.font = `13px 'Ubuntu Sans Variable', sans-serif`;
+      const all = Object.values(data).flatMap(s => s[key].flat());
+      const lo0 = Math.min(...all), hi0 = Math.max(...all);
+      const raw = (hi0 - lo0) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw)!;
+      const lo = Math.floor(lo0 / step) * step, hi = Math.ceil(hi0 / step) * step;
+      const l = 62, r = w - 14, top = 10, bottom = h - 28;
+      const x = (t: number) => l + (r - l) * t / 25, y = (v: number) => bottom - (bottom - top) * (v - lo) / (hi - lo);
+      g.strokeStyle = '#333539'; g.fillStyle = '#9a9ea8'; g.lineWidth = 1; g.textBaseline = 'middle'; g.textAlign = 'right';
+      for (let v = lo; v <= hi + step / 2; v += step) { g.beginPath(); g.moveTo(l, y(v)); g.lineTo(r, y(v)); g.stroke(); g.fillText(fmt[key](v), l - 10, y(v)); }
+      g.textBaseline = 'alphabetic';
+      for (const t of w < 480 ? [0, 10, 20] : [0, 5, 10, 15, 20, 25]) { g.textAlign = t === 25 ? 'right' : t === 0 ? 'left' : 'center'; g.fillText(t === 0 ? 'Start' : `Year ${t}`, x(t), h - 6); }
+      const n = data[sim][key].length, done = Math.floor(shown);
+      g.save(); g.beginPath(); g.rect(l, top - 6, r - l + 8, bottom - top + 12); g.clip();
+      g.strokeStyle = 'rgba(90,160,240,0.36)'; g.lineWidth = 1.2;
+      for (let k = 0; k < Math.min(done, n); k++) { g.beginPath(); for (let t = 0; t <= 25; t++) g.lineTo(x(t), y(value(k, t))); g.stroke(); }
+      if (done >= n) {
+        g.strokeStyle = '#ffc83c'; g.lineWidth = 3; g.beginPath();
+        for (let t = 0; t <= 25; t++) g.lineTo(x(t), y(quantile(Array.from({ length: n }, (_, k) => value(k, t)), 0.5)));
+        g.stroke();
+      }
+      g.restore();
+      if (done >= n && at < 25) { g.strokeStyle = '#ebecee'; g.lineWidth = 1; g.beginPath(); g.moveTo(x(at), top); g.lineTo(x(at), bottom); g.stroke(); }
+    }
+    function say() {
+      const f = fmt[key];
+      cap.textContent = at === 0 ? 'Every run starts from the same city.' :
+        `By year ${at}, ${says[key]} ${f(q(at, 0.5))}${key === 'price_index' ? ' their starting level' : ''} in the middle run, shown in yellow. Nine runs in ten fall between ${f(q(at, 0.05))} and ${f(q(at, 0.95))}.`;
+    }
+    function go(tick: () => boolean) { cancelAnimationFrame(frame); const step = () => { const more = tick(); draw(); if (more) frame = requestAnimationFrame(step); }; step(); }
+    function change(s: string, k: string) {
+      prev = k === key ? data[sim][key] : data[s][k]; sim = s; key = k; shown = 100; say();
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sim === s)));
+      const t0 = performance.now();
+      go(() => { const u = still.matches ? 1 : Math.min(1, (performance.now() - t0) / 600); morph = 1 - (1 - u) ** 3; return u < 1; });
+    }
+    buttons.forEach(b => b.addEventListener('click', () => change(b.dataset.sim!, key)));
+    select.addEventListener('change', () => change(sim, select.value));
+    canvas.addEventListener('pointermove', e => { const b = canvas.getBoundingClientRect(); at = Math.max(0, Math.min(25, Math.round((e.clientX - b.left - 62) / (b.width - 76) * 25))); if (shown >= 100) { say(); draw(); } });
+    canvas.addEventListener('pointerleave', () => { at = 25; if (shown >= 100) { say(); draw(); } });
+    new ResizeObserver(draw).observe(canvas);
+    document.fonts?.ready.then(draw);
+    say();
+    // Runs arrive one after another, as a batch's do, the first time the chart is seen.
+    new IntersectionObserver((es, o) => {
+      if (!es.some(e => e.isIntersecting)) return;
+      o.disconnect();
+      const t0 = performance.now();
+      go(() => { shown = still.matches ? 100 : Math.min(100, (performance.now() - t0) / 18); return shown < 100; });
+    }, { threshold: 0.3 }).observe(canvas);
+  }
+</script>

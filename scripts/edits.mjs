@@ -1,0 +1,28 @@
+// Passages reworded for the public site: [as the repository has it, as the site says it].
+// An entry that stops matching is reported by the import.
+export const edits = [
+  ["0.2 went deep on the reuse of materials and 0.3 on housing affordability; 0.4 adds", '0.4 adds'],
+  [' The plan is in the Development Plan 0.4; what was built, with measurements, is in `docs/progress-0.4.md`.', ''],
+  ["0.3.0's 49 example graphs open, and its samples give the same results (`docs/benchmarks.md`), but for", "Graphs from 0.3.0 open and give the same results, but for"],
+  [': the slice and reuse samples and Kensington\'s graphs. Those defaults came from a digest that forbids reproduction and are now worked out from Victoria\'s building permits, with the start rate recalibrated to Kensington\'s (D152).', '. Those defaults are now worked out from Victoria\'s building permits.'],
+  ['- Greater Melbourne joined on 0.3\'s calibrated housing projection: people, land cover, water, kerbside waste and councils\' finances, each within its own check\'s tolerance (needs the data; D149).\n', ''],
+  ['- The Model SDK covers the shared pieces (§10f) and the conventions of each new domain (§10g). Node documentation gives examples from more than one country.\n', '- Node documentation gives examples from more than one country.\n'],
+  ['**For model authors**', '**Other changes**'],
+  ["Phase 13's slice (`kensington_slice.ron`) on the generated city's inner suburb: buildings",
+    "A building-by-building model of the generated city's inner suburb, over eight years: buildings"],
+  [", every model and parameter unchanged, its imports swapped for the city's nodes.", '.'],
+  ["The City of Melbourne projection (`city_of_melbourne.ron`) on the generated city, every model, parameter, experiment and correlation unchanged: the city is the inner district, the metropolitan area the generated city, and net migration (people a year for the real City) is scaled to the district by its residents.",
+    "The configuration used for the City of Melbourne's projection, run on the generated city. The inner district stands in for the City, and the whole generated city for the metropolitan area. Net migration is scaled to the district by its residents."],
+  ["The reuse of timber (`kensington_reuse.ron`, Phase 17) on the generated city's inner suburb:",
+    "The reuse of timber from demolished buildings, in the generated city's inner suburb:"],
+  ['The same on a million cells (the Phase 1 benchmark).', 'The same on a million cells.'],
+  ["0.3's housing market without downloads: `synthetic_city_of_melbourne_market.ron` with its seven observed series",
+    'The housing market on generated data. Seven series that would otherwise be observed'],
+  [' replaced by generated paths, each', ' are generated paths, each'],
+  ['Both go through the same commands (`crates/pc-automation`, D73): a session', 'Both go through the same commands: a session'],
+  ['`crates/pc-python` builds the `pc` package (PyO3, one wheel for Python 3.9 and later): `pip install maturin`, then `maturin build --release -m crates/pc-python/Cargo.toml` and `pip install` the wheel. It needs pandas and pyarrow; GeoPandas and Shapely for zones.',
+    ":::note\nThe Python package isn't in the downloads yet. It's built from the source, which opens at 1.0. This section shows what it does.\n:::\n\nThe `pc` package needs Python 3.9 or later, pandas and pyarrow, and GeoPandas and Shapely for zones."],
+  ['g = pc.open("examples/city_of_melbourne.ron")', 'g = pc.open("examples/synthetic_city_of_melbourne.ron")'],
+  ['See [[docs/models|Models and policies]] and `examples/melbourne_policy.ron`, which runs the overview\'s four configurations (zoning by hand, then governance, elections and demographics) side by side.',
+    'See `policy/zoning_rules` and `policy/control`.'],
+];

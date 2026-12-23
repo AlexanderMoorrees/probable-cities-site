@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../components/Page.astro';
+import Chain from '../components/Chain.astro';
+import { at } from '../components/links';
+import map from '../assets/over-map.png';
+import batch from '../assets/over-3d.png';
+---
+<Page title="Overview" description="How Probable Cities works: models as nodes, simulations run many times, policies compared fairly, and the limits of all of it.">
+  <h1>How Probable Cities works</h1>
+  <p class="intro">Cities are many systems pulling on each other. Zoning shapes what gets built, building shapes prices, and prices shape who votes for what zoning. Probable Cities lets you join models of those systems, one at a time, and watch what follows.</p>
+
+  <section>
+    <h2>Add one model at a time</h2>
+    <p>Say you want to know how zoning affects new housing. Start with one model and make each fixed assumption live when you're ready.</p>
+    <Chain />
+  </section>
+
+  <section class="pair">
+    <div>
+      <h2>Watch one run, then run hundreds</h2>
+      <p><strong>Play</strong> runs one simulation while you watch the map. You can pause, change a setting and carry on, which is a good way to check that a model behaves.</p>
+      <p><strong>Run batch</strong> runs hundreds in the background on every core. Each run draws its own value for whatever you marked uncertain, and the results show the spread: the middle run, the middle half and nine in ten.</p>
+      <p><a href={at('docs/guide/running/')}>Running and results</a></p>
+    </div>
+    <Image src={batch} alt="The app after a batch: the generated city in 3D, and below it a chart of population over 25 years with bands for half and nine tenths of 100 runs." widths={[700, 1300, 2597]} sizes="(max-width: 62rem) 100vw, 40rem" />
+  </section>
+
+  <section class="pair flip">
+    <div>
+      <h2>Compare policies on equal terms</h2>
+      <p>A graph can hold several simulations side by side. Give them the same seed and each run faces the same chances in both, so the difference between them comes from the policy and not from luck.</p>
+      <p>Maps can show that difference zone by zone, as a median, a range or a chance.</p>
+      <p><a href={at('docs/tutorials/compare-a-policy/')}>Compare a policy, step by step</a></p>
+    </div>
+    <Image src={map} alt="The map coloured by the number of people in each zone, brightest at the centre, with lists of map layers and a legend." widths={[700, 1300, 2597]} sizes="(max-width: 62rem) 100vw, 40rem" />
+  </section>
+
+  <section>
+    <h2>Use your own data, or none</h2>
+    <p>Import parcels, zones, buildings, roads and tables from GeoJSON, Shapefile, GeoPackage, File Geodatabase, OpenStreetMap, GeoTIFF, GTFS and spreadsheets. Coordinate systems are detected and converted.</p>
+    <p>With no data, start on a generated city. It has streets, lots, buildings, residents and jobs that follow the statistics of real places.</p>
+  </section>
+
+  <section>
+    <h2>Ask harder questions</h2>
+    <p>Experiments vary many settings at once and tell you which matter. They can rank uncertain parameters, find the conditions under which a policy fails, divide a change between its causes, or calibrate a model to what was observed.</p>
+    <p>Everything also runs from the command line, and an AI agent can build and run graphs through the Model Context Protocol. <a href={at('docs/guide/automation/')}>Command line and agents</a></p>
+  </section>
+
+  <section>
+    <h2>Know its limits</h2>
+    <ul class="limits">
+      <li>Results follow from the assumptions you give. They show what could happen and why, not what will.</li>
+      <li>Defaults are starting points. Many describe Victoria or Australia, some are illustrative, and some older models' defaults have no source recorded yet. The app says which.</li>
+      <li>The sample city is made up. Findings on it are about the models, not about a real place.</li>
+      <li>Models are built into the app for now. You can combine and tune them, but adding your own waits for the source to open at 1.0.</li>
+    </ul>
+  </section>
+</Page>
+<style>
+  .intro { margin-top: 1.1rem; font-size: 1.2rem; }
+  .pc section { margin-top: clamp(3.5rem, 3rem + 3vw, 5.5rem); }
+  section p { margin-top: 0.9rem; }
+  strong { color: var(--sl-color-white); font-weight: 600; }
+  .pair { display: grid; gap: 1.75rem 3rem; align-items: center; }
+  .pair img { border: 1px solid var(--sl-color-gray-5); border-radius: 0.6rem; }
+  @media (min-width: 62rem) { .pair { grid-template-columns: 24rem 1fr; } .flip { grid-template-columns: 1fr 24rem; } .flip img { order: -1; } }
+  .limits { margin: 1rem 0 0; padding-left: 1.2rem; max-width: 40rem; }
+  .limits li { margin-top: 0.6rem; }
+</style>

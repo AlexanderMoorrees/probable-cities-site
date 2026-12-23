@@ -1,0 +1,19 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import NavLinks from './NavLinks.astro';
+---
+<div class="header">
+  <div class="title"><SiteTitle /></div>
+  <div class="links"><NavLinks /></div>
+  <div class="search print:hidden"><Search /></div>
+  <div class="theme print:hidden"><ThemeSelect /></div>
+</div>
+<style>
+  .header { display: flex; align-items: center; gap: 1.25rem; height: 100%; }
+  .title { min-width: 0; padding: 0.25rem; margin: -0.25rem; }
+  .search { margin-inline-start: auto; display: flex; }
+  .links, .theme { display: none; }
+  @media (min-width: 50rem) { .links, .theme { display: flex; } }
+</style>

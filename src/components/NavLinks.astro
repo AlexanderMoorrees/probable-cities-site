@@ -1,0 +1,13 @@
+---
+import { nav } from './links';
+const here = Astro.url.pathname;
+---
+<nav aria-label="Site">
+  {nav.map(n => <a href={n.href} aria-current={here.startsWith(n.href) ? (here === n.href ? 'page' : 'true') : undefined}>{n.label}</a>)}
+</nav>
+<style>
+  nav { display: flex; gap: 0.25rem; }
+  a { color: var(--sl-color-gray-2); text-decoration: none; padding: 0.3rem 0.7rem; border-radius: 0.5rem; font-size: var(--sl-text-sm); white-space: nowrap; }
+  a:hover { color: var(--sl-color-white); background: var(--pc-control); }
+  a[aria-current] { color: #fff; background: var(--pc-selected); }
+</style>

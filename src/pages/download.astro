@@ -1,0 +1,63 @@
+---
+import Page from '../components/Page.astro';
+import releases from '../data/releases.json';
+import { at, repoUrl } from '../components/links';
+const kinds = [
+  ['-setup.exe', 'Windows setup', 'Installs for you. No administrator rights needed.'],
+  ['-x64.msi', 'Windows MSI', 'Installs for everyone on the machine. Needs administrator rights.'],
+  ['-windows-x64.zip', 'Windows portable', 'Runs without installing.'],
+  ['-linux-x64.tar.gz', 'Linux', 'For 64-bit Intel and AMD machines.'],
+];
+const kind = (name: string) => kinds.find(k => name.endsWith(k[0])) ?? ['', name, ''];
+const url = (v: string, f: string) => `${repoUrl}/releases/download/v${v}/${f}`;
+const mb = (n: number) => `${Math.round(n / 1e6)} MB`;
+const day = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const [latest, ...older] = releases as { version: string; date: string; summary: string; files: { name: string; size: number; sha256: string; note?: string }[] }[];
+const main = latest.files.find(f => f.name.endsWith('-setup.exe'))!;
+---
+<Page title="Download" description={`Download Probable Cities ${latest.version} for Windows or Linux, with checksums and release notes.`}>
+  <h1>Download Probable Cities {latest.version}</h1>
+  <p class="intro">Released {day(latest.date)}. {latest.summary} <a href={at('docs/release-notes/')}>Release notes</a></p>
+  <p class="main"><a class="button" href={url(latest.version, main.name)}>Download for Windows</a> <span>{mb(main.size)} setup. See below for other packages and Linux.</span></p>
+
+  <section>
+    <h2>All packages</h2>
+    <ul class="files">
+      {latest.files.map(f => { const [, title, text] = kind(f.name); return (
+        <li>
+          <div><h3>{title}</h3><p>{text}{f.note && <> <strong>{f.note}.</strong></>}</p></div>
+          <a class="button quiet" href={url(latest.version, f.name)}>Download, {mb(f.size)}<span class="sr-only"> ({title})</span></a>
+          <details><summary>SHA-256 checksum</summary><code>{f.sha256}</code></details>
+        </li>
+      ); })}
+    </ul>
+  </section>
+
+  <section class="notes">
+    <h2>Before you install</h2>
+    <p>Windows will warn you the first time, because the packages aren't signed yet. <a href={at('docs/start/install/')}>The install guide</a> shows what you'll see and how to check a download first.</p>
+    <p>This is software on its way to 1.0. Graphs saved by earlier versions still open, but expect changes between releases.</p>
+    <p>Probable Cities is free to download. It is copyright Alexander Moorrees, all rights reserved. Third-party notices come with every package.</p>
+  </section>
+
+  {older.length > 0 && (
+    <section>
+      <h2>Earlier versions</h2>
+      <ul class="older">{older.map(r => <li><a href={`${repoUrl}/releases/tag/v${r.version}`}>{r.version}</a>, {day(r.date)}. {r.summary}</li>)}</ul>
+    </section>
+  )}
+</Page>
+<style>
+  .intro { margin-top: 1rem; }
+  .main { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .pc section { margin-top: 3.5rem; }
+  .files { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .files li { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1.5rem; align-items: center; padding-block: 1.1rem; border-top: 1px solid var(--sl-color-hairline); }
+  .files details { grid-column: 1 / -1; font-size: var(--sl-text-sm); }
+  summary { cursor: pointer; width: fit-content; }
+  code { display: block; margin-top: 0.4rem; overflow-wrap: anywhere; font-family: var(--__sl-font-mono); }
+  .notes p { margin-top: 0.9rem; }
+  strong { color: var(--sl-color-white); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 36rem) { .files li { grid-template-columns: 1fr; } .files .button { justify-self: start; } }
+</style>

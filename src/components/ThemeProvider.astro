@@ -1,0 +1,12 @@
+{/* Dark until the visitor chooses otherwise, as the app is. Inline so the page never flashes. */}
+<script is:inline>
+  (() => {
+    let stored = 'dark';
+    try {
+      stored = localStorage.getItem('starlight-theme');
+      if (stored === null) localStorage.setItem('starlight-theme', (stored = 'dark'));
+    } catch { stored = 'dark'; }
+    const theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  })();
+</script>
