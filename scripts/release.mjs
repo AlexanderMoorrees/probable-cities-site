@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { siteRepo } from '../site.config.mjs';
+import { siteRepo, site, base } from '../site.config.mjs';
 
 const from = 'AlexanderMoorrees/ProbableCities';
 const publish = process.argv.includes('--publish');
@@ -46,8 +46,7 @@ for (const f of files) console.log(`  ${f.name}  ${(f.size / 1e6).toFixed(1)} MB
 console.log('  SHA256SUMS.txt, TERMS.txt');
 if (!publish) { console.log('Nothing changed. Add --publish to go ahead.'); process.exit(0); }
 const notes = path.join(dir, 'notes.md');
-const [owner, name] = siteRepo.split('/');
-fs.writeFileSync(notes, `${entry.summary}\n\nInstall guide and release notes: https://${owner.toLowerCase()}.github.io/${name}/docs/release-notes/\n\nTerms of use: TERMS.txt, below.\n`);
+fs.writeFileSync(notes, `${entry.summary}\n\nInstall guide and release notes: ${site}${base.replace(/\/$/, '')}/docs/release-notes/\n\nTerms of use: TERMS.txt, below.\n`);
 
 // Uploaded to a draft one file at a time, so a slow connection isn't shared between them, and
 // published only once everything is there. Run again after a failure and it carries on.

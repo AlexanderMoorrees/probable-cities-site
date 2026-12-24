@@ -13,7 +13,7 @@ The site and downloads for Probable Cities, built with [Astro](https://astro.bui
    npm run release -- 0.4.0 --publish   # copies the packages from the private repository
    ```
 
-The repository's name is also the site's address: `alexandermoorrees.github.io/probable-cities-site`. If you rename it, change `siteRepo` and `base` in `site.config.mjs`.
+The site is at [probablecities.com](https://probablecities.com). If you rename the repository, change `siteRepo` in `site.config.mjs`.
 
 ## Work on it
 
@@ -21,7 +21,7 @@ Needs Node.js 22.23.4 or newer.
 
 ```sh
 npm install
-npm run dev           # http://localhost:4321/probable-cities-site/, updating as you edit
+npm run dev           # http://localhost:4321/, updating as you edit
 npm run build         # the finished site, in dist/ (search only works here, with npm run preview)
 npm run check:links   # after a build
 ```
@@ -55,6 +55,8 @@ Passages that need rewording for the public are in `scripts/edits.mjs`. How page
 3. `npm run import -- <private repository>`
 4. Check the version numbers in `docs/start/install.md`, then commit and push.
 
-## A custom domain
+## The domain
 
-Set `site` to the domain and `base` to `/` in `site.config.mjs`, then add the domain in **Settings → Pages**.
+`probablecities.com` is registered with Cloudflare, which also holds its DNS records. They point at GitHub Pages: four `A` and four `AAAA` records for the domain itself, and a `CNAME` from `www` to `alexandermoorrees.github.io`. Keep them all on **DNS only** (grey cloud), or GitHub can't renew the HTTPS certificate.
+
+The domain is set in two places: **Settings → Pages** here, and `site` and `base` in `site.config.mjs`.
